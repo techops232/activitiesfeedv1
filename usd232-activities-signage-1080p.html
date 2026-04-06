@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1920">
+<title>USD 232 — Activity Signage</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500;600;700&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0b0e14;
+    --surface: #131720;
+    --surface2: #1a2030;
+    --border: rgba(255,255,255,0.07);
+    --text: #e8eaf0;
+    --muted: #6b7384;
+    --dim: #3a4055;
+    --desoto: #2563a8;
+    --desoto-light: #4a90d9;
+    --mv: #1e7a42;
+    --mv-light: #3ab865;
+    --ms: #7c3aad;
+    --ms-light: #a569d4;
+    --accent: #e8c44a;
+  }
+
+  html, body {
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: var(--bg);
+    font-family: 'Barlow', sans-serif;
+    color: var(--text);
+  }
+
+  /* ── TOP BAR ── */
+  .topbar {
+    width: 1920px;
+    height: 90px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    padding: 0 36px;
+    gap: 0;
+    flex-shrink: 0;
+  }
+  .logo-mark {
+    width: 54px; height: 54px; border-radius: 50%;
+    background: var(--desoto);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .logo-mark span {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 12px; color: white;
+    text-align: center; line-height: 1.3; letter-spacing: 0.03em;
+  }
+  .title-block { margin-left: 16px; flex: 1; }
+  .title-block h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 28px; font-weight: 600; letter-spacing: 0.04em;
+    color: var(--text); line-height: 1;
+  }
+  .title-block p { font-size: 13px; color: var(--muted); margin-top: 4px; letter-spacing: 0.02em; }
+
+  .school-pills { display: flex; gap: 8px; margin-right: 32px; }
+  .school-pill {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px; font-weight: 600; letter-spacing: 0.07em;
+    text-transform: uppercase; padding: 5px 14px; border-radius: 4px;
+  }
+  .pill-ds { background: rgba(37,99,168,0.25); color: var(--desoto-light); border: 1px solid rgba(37,99,168,0.4); }
+  .pill-mv { background: rgba(30,122,66,0.25); color: var(--mv-light); border: 1px solid rgba(30,122,66,0.4); }
+  .pill-ms { background: rgba(124,58,173,0.25); color: var(--ms-light); border: 1px solid rgba(124,58,173,0.4); }
+
+  .clock-block { text-align: right; flex-shrink: 0; }
+  .clock-time {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 36px; font-weight: 300; color: var(--text);
+    letter-spacing: 0.05em; line-height: 1;
+  }
+  .clock-date { font-size: 12px; color: var(--muted); margin-top: 3px; letter-spacing: 0.04em; }
+
+  /* ── COLUMNS ── */
+  .columns {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    height: 990px;
+    width: 1920px;
+  }
+
+  .col {
+    border-right: 1px solid var(--border);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .col:last-child { border-right: none; }
+
+  .col-header {
+    padding: 14px 24px 12px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-shrink: 0;
+    background: var(--surface);
+  }
+  .col-day {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 20px; font-weight: 600; letter-spacing: 0.05em;
+    color: var(--text);
+  }
+  .col-day-label { font-size: 12px; color: var(--muted); margin-left: 8px; letter-spacing: 0.03em; }
+  .col-count { font-size: 12px; color: var(--muted); }
+
+  .col-body {
+    flex: 1;
+    overflow: hidden;
+    padding: 10px 0;
+  }
+
+  /* ── EVENT ROW ── */
+  .event-row {
+    display: flex;
+    align-items: flex-start;
+    padding: 7px 20px;
+    gap: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .event-row:last-child { border-bottom: none; }
+
+  .event-time-col {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px; font-weight: 500; color: var(--muted);
+    min-width: 58px; padding-top: 1px;
+    letter-spacing: 0.02em;
+  }
+
+  .event-stripe {
+    width: 3px; border-radius: 2px; flex-shrink: 0;
+    align-self: stretch; min-height: 28px;
+  }
+
+  .event-info { flex: 1; min-width: 0; }
+  .event-name {
+    font-size: 13px; font-weight: 500; color: var(--text);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    line-height: 1.3;
+  }
+  .event-meta {
+    font-size: 11px; color: var(--muted); margin-top: 2px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .event-badges { display: flex; gap: 4px; margin-top: 4px; flex-wrap: wrap; }
+  .ebadge {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px; font-weight: 600; letter-spacing: 0.05em;
+    text-transform: uppercase; padding: 1px 6px; border-radius: 3px;
+  }
+  .eb-ds { background: rgba(37,99,168,0.2); color: var(--desoto-light); }
+  .eb-mv { background: rgba(30,122,66,0.2); color: var(--mv-light); }
+  .eb-ms { background: rgba(124,58,173,0.2); color: var(--ms-light); }
+  .eb-level { background: var(--surface2); color: var(--muted); }
+
+  .overflow-note {
+    text-align: center; font-size: 11px; color: var(--dim);
+    padding: 8px 20px; font-style: italic;
+    font-family: 'Barlow Condensed', sans-serif; letter-spacing: 0.04em;
+  }
+
+  .gobound-link {
+    position: fixed; bottom: 10px; right: 20px;
+    font-size: 11px; color: var(--dim); letter-spacing: 0.04em;
+    font-family: 'Barlow Condensed', sans-serif;
+  }
+  .gobound-link a { color: var(--dim); text-decoration: none; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo-mark"><span>USD<br>232</span></div>
+  <div class="title-block">
+    <h1>De Soto School District — USD 232</h1>
+    <p>Upcoming district activities · gobound.com/ks/districts/desotosd</p>
+  </div>
+  <div class="school-pills">
+    <span class="school-pill pill-ds">De Soto HS</span>
+    <span class="school-pill pill-mv">Mill Valley HS</span>
+    <span class="school-pill pill-ms">Middle Schools</span>
+  </div>
+  <div class="clock-block">
+    <div class="clock-time" id="clock">—</div>
+    <div class="clock-date" id="clockdate">—</div>
+  </div>
+</div>
+
+<div class="columns" id="columns"></div>
+
+<div class="gobound-link"><a href="https://www.gobound.com/ks/districts/desotosd">gobound.com/ks/districts/desotosd</a></div>
+
+<script>
+const raw = [
+  {date:"Apr 6",ts:20260406,school:"De Soto",sport:"Baseball",title:"De Soto vs Topeka West",time:"4:00 PM",location:"Hummer Sports Park",level:"Varsity, JV"},
+  {date:"Apr 6",ts:20260406,school:"De Soto",sport:"Baseball",title:"De Soto vs Shawnee Heights",time:"4:00 PM",location:"Bettis Family Sports Complex",level:"Green Team"},
+  {date:"Apr 6",ts:20260406,school:"De Soto",sport:"Softball",title:"Eudora vs De Soto",time:"4:00 PM",location:"DHS Turf Softball",level:"JV"},
+  {date:"Apr 6",ts:20260406,school:"Mill Valley",sport:"Spanish NHS",title:"SNHS Meeting",time:"7:20 AM",location:"MV Little Theatre",level:""},
+  {date:"Apr 6",ts:20260406,school:"Mill Valley",sport:"Golf",title:"V Boys Golf: Jaguar Invitational",time:"1:00 PM",location:"Oakwood Country Club",level:"Varsity"},
+  {date:"Apr 6",ts:20260406,school:"Mill Valley",sport:"Tennis",title:"SM North vs Mill Valley",time:"3:30 PM",location:"MV Tennis Courts",level:"JV"},
+  {date:"Apr 6",ts:20260406,school:"Mill Valley",sport:"Soccer",title:"Mill Valley vs Olathe South",time:"5:00 PM",location:"Olathe South Football Field",level:"Navy"},
+  {date:"Apr 6",ts:20260406,school:"Mill Valley",sport:"Softball",title:"Mill Valley vs TBD",time:"6:15 PM",location:"SMSD Softball Complex",level:"JV"},
+  {date:"Apr 6",ts:20260406,school:"Mill Valley",sport:"Drama",title:"A Midsummer Night's Dream",time:"7:00 PM",location:"MV Performing Arts Center",level:"Varsity"},
+  {date:"Apr 7",ts:20260407,school:"Mill Valley",sport:"NHS",title:"NEHS Meeting",time:"7:30 AM",location:"MV Performing Arts Center",level:""},
+  {date:"Apr 7",ts:20260407,school:"Mill Valley",sport:"Club",title:"Ultimate Frisbee Club",time:"3:00 PM",location:"MV Practice Field",level:""},
+  {date:"Apr 7",ts:20260407,school:"Lexington Trails MS",sport:"Track & Field",title:"Track Meet",time:"3:30 PM",location:"Trail Ridge Middle School",level:"Middle School"},
+  {date:"Apr 7",ts:20260407,school:"Mill Valley",sport:"Tennis",title:"Olathe NW vs Mill Valley",time:"3:30 PM",location:"MV Tennis Courts",level:"JV"},
+  {date:"Apr 7",ts:20260407,school:"De Soto",sport:"Tennis",title:"NEK Tennis Quad",time:"3:30 PM",location:"Kossover Tennis Center",level:"Varsity"},
+  {date:"Apr 7",ts:20260407,school:"De Soto",sport:"Tennis",title:"Leavenworth JV Tennis Quad",time:"3:30 PM",location:"Leavenworth High School",level:"JV"},
+  {date:"Apr 7",ts:20260407,school:"De Soto",sport:"Baseball",title:"Topeka West vs De Soto",time:"4:00 PM",location:"DHS Turf Baseball Stadium",level:"Varsity, JV"},
+  {date:"Apr 7",ts:20260407,school:"De Soto",sport:"Softball",title:"Topeka West vs De Soto",time:"4:00 PM",location:"DHS Dirt Softball",level:"JV, Varsity"},
+  {date:"Apr 7",ts:20260407,school:"Mill Valley",sport:"Softball",title:"Mill Valley vs SM South",time:"4:15 PM",location:"SMSD Softball Complex",level:"Varsity"},
+  {date:"Apr 7",ts:20260407,school:"De Soto",sport:"Soccer",title:"Shawnee Heights vs De Soto",time:"4:30 PM",location:"DHS Turf Soccer Stadium",level:"Varsity, Level 2"},
+  {date:"Apr 7",ts:20260407,school:"Mill Valley",sport:"Soccer",title:"Mill Valley vs Olathe South",time:"5:00 PM",location:"Olathe District Athletic Complex",level:"Varsity, JV"},
+  {date:"Apr 7",ts:20260407,school:"Mill Valley",sport:"Softball",title:"Mill Valley vs SM South",time:"6:00 PM",location:"SMSD Softball Complex Field 2",level:"Varsity"},
+  {date:"Apr 7",ts:20260407,school:"Mill Valley",sport:"Baseball",title:"Mill Valley vs Olathe NW",time:"7:00 PM",location:"CBAC South Baseball Field",level:"Varsity"},
+  {date:"Apr 7",ts:20260407,school:"Mill Valley",sport:"Drama",title:"A Midsummer Night's Dream",time:"7:00 PM",location:"MV Performing Arts Center",level:"Varsity"},
+  {date:"Apr 8",ts:20260408,school:"Mill Valley",sport:"Tennis",title:"JV MV Tennis Jag Invitational",time:"9:00 AM",location:"MV Tennis Courts",level:"Level 2"},
+  {date:"Apr 8",ts:20260408,school:"Mill Valley",sport:"Softball",title:"Mill Valley vs Gardner Edgerton",time:"4:15 PM",location:"Gardner Edgerton DAC",level:"JV"},
+  {date:"Apr 8",ts:20260408,school:"Mill Valley",sport:"Swimming",title:"Olathe South Swim",time:"4:00 PM",location:"Chisholm Trail Pool",level:"Varsity"},
+  {date:"Apr 8",ts:20260408,school:"Mill Valley",sport:"Club",title:"Silver Stars: Tryouts",time:"5:30 PM",location:"Mill Valley High School",level:""},
+  {date:"Apr 8",ts:20260408,school:"Mill Valley",sport:"Soccer",title:"Olathe East vs Mill Valley",time:"6:00 PM",location:"MV Soccer Stadium",level:"C Team"},
+  {date:"Apr 8",ts:20260408,school:"Mill Valley",sport:"Baseball",title:"Lawrence vs Mill Valley",time:"6:15 PM",location:"3 & 2 Field #25",level:"C Team"},
+  {date:"Apr 8",ts:20260408,school:"Mill Valley",sport:"Drama",title:"A Midsummer Night's Dream",time:"7:00 PM",location:"MV Performing Arts Center",level:"Varsity"},
+  {date:"Apr 9",ts:20260409,school:"De Soto",sport:"Tennis",title:"Baldwin Invitational",time:"8:00 AM",location:"Baker Univ / Baldwin HS",level:"Varsity"},
+  {date:"Apr 9",ts:20260409,school:"De Soto",sport:"Golf",title:"V Golf Invitational @ Wamego CC",time:"1:00 PM",location:"Wamego Country Club",level:"Varsity"},
+  {date:"Apr 9",ts:20260409,school:"Mill Valley",sport:"Golf",title:"V Boys Golf: Leavenworth",time:"1:00 PM",location:"Trails West Golf Course",level:"Varsity"},
+  {date:"Apr 9",ts:20260409,school:"De Soto",sport:"Golf",title:"JV Golf Meet — LV",time:"1:00 PM",location:"Trails West Golf Course",level:"JV"},
+  {date:"Apr 9",ts:20260409,school:"Monticello Trails MS",sport:"Track & Field",title:"Monticello Trails Track Meet",time:"3:00 PM",location:"Monticello Trails MS",level:"Middle School"},
+  {date:"Apr 9",ts:20260409,school:"Mill Creek MS",sport:"Track & Field",title:"Track Meet",time:"3:30 PM",location:"Mill Creek Middle School",level:"Middle School"},
+  {date:"Apr 9",ts:20260409,school:"Mill Valley",sport:"Track & Field",title:"JV G Track Circuit",time:"3:30 PM",location:"SM Northwest HS",level:"JV"},
+  {date:"Apr 9",ts:20260409,school:"De Soto",sport:"Tennis",title:"Ottawa vs De Soto",time:"3:30 PM",location:"DHS Tennis Courts",level:"JV"},
+  {date:"Apr 9",ts:20260409,school:"De Soto",sport:"Track & Field",title:"JV Track/Field @ ONW",time:"3:45 PM",location:"Olathe Northwest HS",level:"JV"},
+  {date:"Apr 9",ts:20260409,school:"De Soto",sport:"Baseball",title:"De Soto vs Piper",time:"4:00 PM",location:"Piper High School",level:"Level 2"},
+  {date:"Apr 9",ts:20260409,school:"De Soto",sport:"Swimming",title:"Emporia Swim",time:"4:00 PM",location:"Emporia High School",level:"Varsity"},
+  {date:"Apr 9",ts:20260409,school:"De Soto",sport:"Soccer",title:"De Soto vs Leavenworth",time:"4:30 PM",location:"Leavenworth HS Stadium",level:"Varsity, JV"},
+  {date:"Apr 9",ts:20260409,school:"Mill Valley",sport:"Baseball",title:"Mill Valley vs SM South",time:"4:30 PM",location:"3 & 2 East Baseball Complex",level:"Varsity"},
+  {date:"Apr 9",ts:20260409,school:"Mill Valley",sport:"Soccer",title:"Olathe East vs Mill Valley",time:"5:00 PM",location:"Mill Valley High School",level:"Varsity, JV"},
+  {date:"Apr 9",ts:20260409,school:"Mill Valley",sport:"Softball",title:"Mill Valley vs Gardner Edgerton",time:"5:30 PM",location:"Gardner Edgerton DAC",level:"Varsity"},
+  {date:"Apr 9",ts:20260409,school:"Mill Valley",sport:"Club",title:"Silver Stars: Tryouts",time:"5:30 PM",location:"Mill Valley High School",level:""},
+  {date:"Apr 9",ts:20260409,school:"Mill Valley",sport:"Booster",title:"MV Booster Club Meeting",time:"7:00 PM",location:"MV Senior Cafe",level:""},
+  {date:"Apr 9",ts:20260409,school:"Mill Valley",sport:"Drama",title:"A Midsummer Night's Dream",time:"7:00 PM",location:"MV Performing Arts Center",level:"Varsity"},
+  {date:"Apr 10",ts:20260410,school:"Mill Valley",sport:"Club",title:"FCA Meeting",time:"7:15 AM",location:"MV Little Theatre",level:""},
+  {date:"Apr 10",ts:20260410,school:"Mill Valley",sport:"Film",title:"Spring Film Fest",time:"10:50 AM",location:"MV Performing Arts Center",level:""},
+  {date:"Apr 10",ts:20260410,school:"Mill Valley",sport:"Tennis",title:"V Tennis Tournament @ CBAC",time:"1:00 PM",location:"CBAC Tennis Courts",level:"Varsity"},
+  {date:"Apr 10",ts:20260410,school:"De Soto",sport:"Baseball",title:"Basehor-Linwood vs De Soto",time:"4:00 PM",location:"DHS Turf Baseball Stadium",level:"JV, Varsity"},
+  {date:"Apr 10",ts:20260410,school:"De Soto",sport:"Track & Field",title:"Mike Wallace Invitational",time:"4:00 PM",location:"ODAC Football Field",level:"Varsity"},
+  {date:"Apr 10",ts:20260410,school:"Mill Valley",sport:"Club",title:"Silver Stars: Tryouts",time:"5:00 PM",location:"Mill Valley High School",level:""},
+  {date:"Apr 10",ts:20260410,school:"Mill Valley",sport:"Softball",title:"SM East vs Mill Valley",time:"5:30 PM",location:"MV Softball Field",level:"Varsity"},
+  {date:"Apr 10",ts:20260410,school:"Mill Valley",sport:"Baseball",title:"Baseball Tournament",time:"All Day",location:"ODAC North Baseball Field",level:"Varsity, JV"},
+  {date:"Apr 11",ts:20260411,school:"Mill Valley",sport:"Choir",title:"Choir: Regional Solo & Ensemble",time:"Early AM",location:"Mill Valley High School",level:""},
+  {date:"Apr 11",ts:20260411,school:"Mill Valley",sport:"Band",title:"Band: Regional Solo & Ensembles",time:"Early AM",location:"Mill Valley High School",level:""},
+  {date:"Apr 11",ts:20260411,school:"Mill Valley",sport:"Baseball",title:"Olathe East vs Mill Valley",time:"10:00 AM",location:"MV Baseball Field",level:"JV"},
+  {date:"Apr 11",ts:20260411,school:"Mill Valley",sport:"Baseball",title:"Olathe East vs Mill Valley",time:"4:00 PM",location:"MV Baseball Field",level:"C Team"},
+  {date:"Apr 11",ts:20260411,school:"Mill Valley",sport:"Soccer",title:"Mill Valley vs SM East",time:"4:00 PM",location:"SMSD North Stadium",level:"Varsity, JV"},
+];
+
+const sportColors = {
+  "Baseball":"#2980b9","Softball":"#8e44ad","Soccer":"#27ae60","Tennis":"#e67e22",
+  "Golf":"#2ecc71","Track & Field":"#e74c3c","Swimming":"#1abc9c","Drama":"#9b59b6",
+  "Film":"#9b59b6","Club":"#7f8c8d","Choir":"#d35400","Band":"#d35400",
+  "NHS":"#7f8c8d","Booster":"#7f8c8d","Spanish NHS":"#7f8c8d"
+};
+
+function schoolBadge(s) {
+  if (s==="De Soto") return '<span class="ebadge eb-ds">De Soto</span>';
+  if (s==="Mill Valley") return '<span class="ebadge eb-mv">Mill Valley</span>';
+  if (s.includes("MS")||s.includes("Trails")||s.includes("Mill Creek")) return '<span class="ebadge eb-ms">MS</span>';
+  return '<span class="ebadge eb-ms">'+s+'</span>';
+}
+
+// ── Clock ──
+function updateClock() {
+  const now = new Date();
+  const t = now.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',hour12:true});
+  const d = now.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+  document.getElementById('clock').textContent = t;
+  document.getElementById('clockdate').textContent = d;
+}
+updateClock();
+setInterval(updateClock, 1000);
+
+// ── Build 3-column layout: pair days across 3 cols ──
+const days = ["Apr 6","Apr 7","Apr 8","Apr 9","Apr 10","Apr 11"];
+const dayFull = {
+  "Apr 6":"Sunday, Apr 6",
+  "Apr 7":"Monday, Apr 7",
+  "Apr 8":"Tuesday, Apr 8",
+  "Apr 9":"Wednesday, Apr 9",
+  "Apr 10":"Thursday, Apr 10",
+  "Apr 11":"Friday, Apr 11"
+};
+
+// group events by day
+const byDay = {};
+days.forEach(d => { byDay[d] = []; });
+raw.forEach(e => { if (byDay[e.date]) byDay[e.date].push(e); });
+
+// 3 cols: each col gets 2 days stacked
+const colDays = [
+  ["Apr 6","Apr 7"],
+  ["Apr 8","Apr 9"],
+  ["Apr 10","Apr 11"]
+];
+
+// How many rows can fit per day block?
+// Total col height = 990px; col-header = 47px each day; padding = 10px top/bottom
+// Approx row height = 58px
+const COL_H = 990;
+const HEADER_H = 47;
+const ROW_H = 56;
+const MAX_ROWS_PER_HALF = Math.floor((COL_H/2 - HEADER_H - 10) / ROW_H); // ~8
+
+function buildEventRow(e) {
+  const color = sportColors[e.sport] || "#7f8c8d";
+  return `<div class="event-row">
+    <div class="event-time-col">${e.time}</div>
+    <div class="event-stripe" style="background:${color};"></div>
+    <div class="event-info">
+      <div class="event-name">${e.title}</div>
+      <div class="event-meta">${e.sport} &nbsp;·&nbsp; ${e.location}</div>
+      <div class="event-badges">${schoolBadge(e.school)}${e.level?'<span class="ebadge eb-level">'+e.level+'</span>':''}</div>
+    </div>
+  </div>`;
+}
+
+function buildDaySection(day, maxRows) {
+  const evts = byDay[day];
+  const show = evts.slice(0, maxRows);
+  const overflow = evts.length - show.length;
+  let rows = show.map(buildEventRow).join('');
+  if (overflow > 0) rows += `<div class="overflow-note">+ ${overflow} more event${overflow>1?'s':''} · see gobound.com</div>`;
+  const cnt = evts.length;
+  return `
+    <div class="col-header">
+      <span><span class="col-day">${day}</span><span class="col-day-label">${dayFull[day]}</span></span>
+      <span class="col-count">${cnt} event${cnt!==1?'s':''}</span>
+    </div>
+    <div class="col-body">${rows || '<div class="overflow-note" style="margin-top:20px;">No events</div>'}</div>
+  `;
+}
+
+const colsHTML = colDays.map(pair => {
+  const inner = pair.map(d => buildDaySection(d, MAX_ROWS_PER_HALF)).join('');
+  return `<div class="col" style="display:flex;flex-direction:column;">${inner}</div>`;
+}).join('');
+
+document.getElementById('columns').innerHTML = colsHTML;
+</script>
+</body>
+</html>
